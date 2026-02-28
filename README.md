@@ -165,35 +165,6 @@ savefig("lagrange_manifold.pdf")
 
 ---
 
-## Bugs Fixed Relative to the Original Igor Code
-
-1. **RK4 coefficients** (original: `(2r1 + 4r2 + 2r3 + r4)/6`): corrected to the standard `(k1 + 2k2 + 2k3 + k4)/6`. The original coefficients doubled every term, producing the wrong step update at each iteration.
-
-2. **Euclidean distance bug** in `aveeucd`: the original code duplicated `allxtrajs` into `trajzj` when computing the z-distance contribution, mixing x- and z-data for one trajectory in each pair. The Julia implementation correctly uses z-data for the z-distance term.
-
-3. **Measurement axis comment conflict**: the original code applied a z-measurement update but labelled the result as "x-direction measurement." The Julia `trajectory_sme` follows the SME convention from Eq. (3)/(4) of the paper, where the homodyne signal is sensitive to σ_x (the qubit's x-dipole), but the Bayesian collapse is applied to the z-axis density matrix element — consistent with the paper's rotating-frame convention.
-
----
-
-## Relationship to the Chaos Paper
-
-A closely related theoretical paper by Lewalle, Steinmetz, and Jordan,
-
-> **"Chaos in Continuously Monitored Quantum Systems: An Optimal Path Approach"**,  
-> *arXiv:1803.07615* (2018)
-
-extends the MLP framework to show that continuously measured qubits can exhibit chaos. That paper's system — a qubit simultaneously measured along σ_x and σ_z with periodically modulated measurement strength — is **not** implemented here. This code targets only the single homodyne measurement system of the Naghiloo et al. experiment. Key differences:
-
-| Feature | This code | Lewalle et al. |
-|---|---|---|
-| Measurements | 1 (homodyne z) | 2 (simultaneous x and z) |
-| Drive | Rabi (constant Ω) | No drive; modulated measurement strength |
-| Phase space | 2D (θ, p) | 2D (θ, p), same form but different H* |
-| Chaos | Not targeted | Yes — kicked-rotor analog |
-| Lagrange manifold | Caustic sweep | Full chaos / Lyapunov exponent analysis |
-
----
-
 ## Citation
 
 If you use this code, please cite the original experimental paper:
