@@ -211,9 +211,3 @@ If you use this code, please cite the original experimental paper:
   doi       = {10.1103/PhysRevA.96.053807}
 }
 ```
-
----
-
-## License
-
-MIT License. See `LICENSE` for details.
